@@ -9,19 +9,20 @@
 int main(void){
 
 	uint8_t P0_stanje;
-	uint8_t P2_stanje = 0x00;     // trenutno stanje dioda
+	uint8_t P2_stanje = 0x00;    
 
-	uint8_t running = 0;          // 1 = program se izvrsava (start), 0 = stop
-	uint8_t which_program = 1;    // 1..4
-	uint8_t which_speed = 1;      // 1 ili 2
+	uint8_t change_state = 0;
+	uint8_t running = 0;          
+	uint8_t which_program = 1;   
+	uint8_t which_speed = 1;     
 	uint8_t load_program = 1;     // 1 = treba ucitati pocetno stanje programa
 
 	uint8_t lower_4_bites = 0x01; // donja 4 bita za program 3
 	uint8_t to_left = 1;          // smer za program 3
 
-	uint8_t reload = 256 - 250;          // 250 us pri 12 MHz
-	uint16_t soft_cnt_speed1 = 4000;     // 2000 * 250us = 500 ms
-	uint16_t soft_cnt_speed2 = 2000;     // 1000 * 250us = 250 ms
+	uint8_t reload = 256 - 230;          // 1.085 micros je jedan ciklus, pa je 250/1.085 250ms
+	uint16_t soft_cnt_speed1 = 4000;     // 1s
+	uint16_t soft_cnt_speed2 = 2000;     // 500 ms
 
 	init();
 	initTIM1(2, reload, soft_cnt_speed1);   // tajmer 1, 8-bitni auto reload
@@ -31,19 +32,33 @@ int main(void){
 		P0_stanje = get_P0();
 
 		// tasteri su aktivni na nuli
-		if(!(P0_stanje & 0x01)){ running = 1; }                           // start
-		if(!(P0_stanje & 0x02)){ running = 0; }                           // stop
+		if(!(P0_stanje & 0x01)){
+			change_state = 1;	
+		}                           // start
+		// if(!(P0_stanje & 0x02)){ running = 0; }                           // stop
 
-		if(!(P0_stanje & 0x04)){ which_program = 1; load_program = 1; }   // program 1
-		if(!(P0_stanje & 0x08)){ which_program = 2; load_program = 1; }   // program 2
-		if(!(P0_stanje & 0x10)){ which_program = 3; load_program = 1; }   // program 3
-		if(!(P0_stanje & 0x20)){ which_program = 4; load_program = 1; }   // program 4
+		if((change_state==1) && (P0_stanje & 0x01)){
+			change_state = 0;
+			if(running)	{
+				running=0;
+				P2_stanje = 0x00;
+			}else{
+				running = 1;
+				which_program = 1;
+			}
+			initTIM1(2, reload, (which_speed == 1) ? soft_cnt_speed1 : soft_cnt_speed2);
+		}
 
-		if(!(P0_stanje & 0x40) && which_speed != 1){                      // brzina 1
+		if(!(P0_stanje & 0x04)){ which_program = 1; load_program = 1; }   
+		if(!(P0_stanje & 0x08)){ which_program = 2; load_program = 1; }   
+		if(!(P0_stanje & 0x10)){ which_program = 3; load_program = 1; }   
+		if(!(P0_stanje & 0x20)){ which_program = 4; load_program = 1; }   
+
+		if(!(P0_stanje & 0x40) && which_speed != 1){                      
 			which_speed = 1;
 			initTIM1(2, reload, soft_cnt_speed1);
 		}
-		if(!(P0_stanje & 0x80) && which_speed != 2){                      // brzina 2
+		if(!(P0_stanje & 0x80) && which_speed != 2){                      
 			which_speed = 2;
 			initTIM1(2, reload, soft_cnt_speed2);
 		}
@@ -86,6 +101,15 @@ int main(void){
 				}
 			}
 		}
+
+		// zaustavljanje nakon 10s ukupno
+		/*
+		if(tim1_10s){
+		 	tim1_10s = 0;
+			running = 0;
+			P2_stanje = 0x00;
+		}
+		*/
 
 		set_P2(P2_stanje);
 	}

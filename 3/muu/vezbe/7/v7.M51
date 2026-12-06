@@ -1,0 +1,285 @@
+BL51 BANKED LINKER/LOCATER V6.15                                                        12/01/2026  20:54:03  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.15, INVOKED BY:
+C:\KEIL\C51\BIN\BL51.EXE protocol1.obj, serial1.obj, main.obj TO v7 RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  protocol1.obj (PROTOCOL1)
+  serial1.obj (SERIAL1)
+  main.obj (MAIN)
+  C:\KEIL\C51\LIB\C51S.LIB (?C_STARTUP)
+  C:\KEIL\C51\LIB\C51S.LIB (?C?CLDPTR)
+  C:\KEIL\C51\LIB\C51S.LIB (?C?UIDIV)
+  C:\KEIL\C51\LIB\C51S.LIB (?C_INIT)
+
+
+LINK MAP OF MODULE:  v7 (PROTOCOL1)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0004H     UNIT         ?DT?_INIT_SERIAL?SERIAL1
+            DATA    000CH     0003H     UNIT         ?DT?PARSE?PROTOCOL1
+            DATA    000FH     0003H     UNIT         ?DT?_SEND_MSG?SERIAL1
+            DATA    0012H     0003H     UNIT         ?DT?MAIN?MAIN
+            DATA    0015H     0001H     UNIT         ?DT?RECEIVE_MSG?PROTOCOL1
+            DATA    0016H     0001H     UNIT         ?DT?READ_BYTE?SERIAL1
+                    0017H     0009H                  *** GAP ***
+            BIT     0020H.0   0000H.1   UNIT         ?BI?TOGGLE_SERIAL_IT?SERIAL1
+            BIT     0020H.1   0000H.1   UNIT         ?BI?SERIAL1
+                    0020H.2   0000H.6                *** GAP ***
+            DATA    0021H     001BH     UNIT         ?DT?PROTOCOL1
+            DATA    003CH     0019H     UNIT         ?DT?SERIAL1
+            IDATA   0055H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0015H     UNIT         ?CO?PROTOCOL1
+            CODE    0018H     0005H     UNIT         ?PR?TOGGLE_SERIAL_IT?SERIAL1
+                    001DH     0006H                  *** GAP ***
+            CODE    0023H     0003H     ABSOLUTE     
+            CODE    0026H     00A1H     UNIT         ?PR?SERIAL_IT?SERIAL1
+            CODE    00C7H     008CH     UNIT         ?C_C51STARTUP
+            CODE    0153H     006EH     UNIT         ?C?LIB_CODE
+            CODE    01C1H     0055H     UNIT         ?PR?MAIN?MAIN
+            CODE    0216H     0045H     UNIT         ?PR?PARSE?PROTOCOL1
+            CODE    025BH     003EH     UNIT         ?PR?RECEIVE_MSG?PROTOCOL1
+            CODE    0299H     003DH     UNIT         ?PR?_INIT_SERIAL?SERIAL1
+            CODE    02D6H     0027H     UNIT         ?PR?_SEND_MSG?SERIAL1
+            CODE    02FDH     0026H     UNIT         ?PR?READ_BYTE?SERIAL1
+            CODE    0323H     0010H     UNIT         ?C_INITSEG
+            CODE    0333H     000CH     UNIT         ?PR?CHECK_RECEIVE_BUFFER?SERIAL1
+
+
+BL51 BANKED LINKER/LOCATER V6.15                                                      12/01/2026  20:54:03  PAGE 2
+
+
+
+OVERLAY MAP OF MODULE:   v7 (PROTOCOL1)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN
+  +--> ?PR?_INIT_SERIAL?SERIAL1
+  +--> ?PR?TOGGLE_SERIAL_IT?SERIAL1
+  +--> ?PR?RECEIVE_MSG?PROTOCOL1
+  +--> ?PR?PARSE?PROTOCOL1
+  +--> ?PR?_SEND_MSG?SERIAL1
+
+?PR?RECEIVE_MSG?PROTOCOL1
+  +--> ?PR?CHECK_RECEIVE_BUFFER?SERIAL1
+  +--> ?PR?READ_BYTE?SERIAL1
+
+?PR?PARSE?PROTOCOL1
+  +--> ?CO?PROTOCOL1
+
+?C_INITSEG
+  +--> ?CO?PROTOCOL1
+
+
+
+SYMBOL TABLE OF MODULE:  v7 (PROTOCOL1)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        PROTOCOL1
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0021H         PUBLIC        ok_msg
+  C:025BH         PUBLIC        receive_msg
+  C:0216H         PUBLIC        parse
+  D:0024H         PUBLIC        msg_buffer
+  D:0038H         PUBLIC        error_msg
+  D:003BH         PUBLIC        msg_size
+  -------         PROC          RECEIVE_MSG
+  -------         DO            
+  D:0015H         SYMBOL        byte
+  -------         ENDDO         
+  C:025BH         LINE#         10
+  C:025BH         LINE#         11
+  C:0260H         LINE#         12
+  C:0265H         LINE#         14
+  C:0281H         LINE#         15
+  C:0284H         LINE#         16
+  C:0284H         LINE#         18
+  C:028CH         LINE#         19
+  C:028EH         LINE#         21
+  C:0293H         LINE#         22
+BL51 BANKED LINKER/LOCATER V6.15                                                      12/01/2026  20:54:03  PAGE 3
+
+
+  C:0295H         LINE#         23
+  C:0295H         LINE#         24
+  C:0297H         LINE#         26
+  C:0298H         LINE#         27
+  -------         ENDPROC       RECEIVE_MSG
+  -------         PROC          PARSE
+  -------         DO            
+  D:000CH         SYMBOL        odgovor
+  -------         ENDDO         
+  C:0216H         LINE#         29
+  C:0216H         LINE#         30
+  C:0222H         LINE#         32
+  C:0234H         LINE#         33
+  C:0248H         LINE#         36
+  C:0248H         LINE#         37
+  C:0254H         LINE#         38
+  C:0254H         LINE#         39
+  C:0254H         LINE#         41
+  C:025AH         LINE#         42
+  -------         ENDPROC       PARSE
+  -------         ENDMOD        PROTOCOL1
+
+  -------         MODULE        SERIAL1
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  B:0020H.1       PUBLIC        transmit_done
+  B:00A8H.4       PUBLIC        ES
+  D:003CH         PUBLIC        read_index
+  B:0098H.0       PUBLIC        RI
+  B:0098H.1       PUBLIC        TI
+  D:008FH         PUBLIC        CKCON0
+  C:0333H         PUBLIC        check_receive_buffer
+  D:003DH         PUBLIC        write_index
+  D:0099H         PUBLIC        SBUF
+  D:0087H         PUBLIC        PCON
+  D:0098H         PUBLIC        SCON
+  C:02FDH         PUBLIC        read_byte
+  D:009BH         PUBLIC        BDRCON
+  D:003EH         PUBLIC        receive_buffer
+  C:0018H         PUBLIC        toggle_Serial_IT
+  C:02D6H         PUBLIC        _send_msg
+  D:0052H         PUBLIC        transmit_buffer
+  D:009AH         PUBLIC        BRL
+  C:0026H         PUBLIC        Serial_IT
+  C:0299H         PUBLIC        _init_Serial
+  -------         PROC          _INIT_SERIAL
+  D:0008H         SYMBOL        mode
+  D:0009H         SYMBOL        brl
+  D:000AH         SYMBOL        smod1
+  D:000BH         SYMBOL        spd
+  C:0299H         LINE#         11
+  C:029FH         LINE#         12
+  C:02A2H         LINE#         13
+  C:02AEH         LINE#         15
+  C:02B1H         LINE#         16
+  C:02C0H         LINE#         18
+  C:02C3H         LINE#         20
+  C:02C6H         LINE#         21
+BL51 BANKED LINKER/LOCATER V6.15                                                      12/01/2026  20:54:03  PAGE 4
+
+
+  C:02D2H         LINE#         23
+  C:02D5H         LINE#         24
+  -------         ENDPROC       _INIT_SERIAL
+  -------         PROC          TOGGLE_SERIAL_IT
+  B:0020H.0       SYMBOL        on_off
+  C:0018H         LINE#         26
+  C:0018H         LINE#         27
+  C:001CH         LINE#         28
+  -------         ENDPROC       TOGGLE_SERIAL_IT
+  -------         PROC          SERIAL_IT
+  C:0026H         LINE#         30
+  C:0043H         LINE#         31
+  C:0046H         LINE#         32
+  C:0051H         LINE#         33
+  C:005EH         LINE#         34
+  C:006AH         LINE#         35
+  C:006CH         LINE#         36
+  C:006EH         LINE#         37
+  C:006EH         LINE#         39
+  C:0070H         LINE#         40
+  C:0070H         LINE#         42
+  C:0073H         LINE#         43
+  C:007BH         LINE#         44
+  C:0090H         LINE#         46
+  C:0095H         LINE#         47
+  C:00AAH         LINE#         48
+  C:00AAH         LINE#         50
+  C:00ACH         LINE#         51
+  C:00ACH         LINE#         52
+  -------         ENDPROC       SERIAL_IT
+  -------         PROC          READ_BYTE
+  -------         DO            
+  D:0016H         SYMBOL        byte
+  -------         ENDDO         
+  C:02FDH         LINE#         54
+  C:02FDH         LINE#         56
+  C:02FFH         LINE#         58
+  C:0309H         LINE#         59
+  C:031EH         LINE#         61
+  C:0320H         LINE#         63
+  C:0322H         LINE#         65
+  -------         ENDPROC       READ_BYTE
+  -------         PROC          _SEND_MSG
+  D:000FH         SYMBOL        msg
+  C:02D6H         LINE#         67
+  C:02DCH         LINE#         68
+  C:02DFH         LINE#         69
+  C:02E1H         LINE#         70
+  C:02E1H         LINE#         71
+  C:02EDH         LINE#         72
+  C:02F9H         LINE#         73
+  C:02FBH         LINE#         75
+  C:02FCH         LINE#         76
+  -------         ENDPROC       _SEND_MSG
+  -------         PROC          CHECK_RECEIVE_BUFFER
+  C:0333H         LINE#         78
+  C:0333H         LINE#         79
+BL51 BANKED LINKER/LOCATER V6.15                                                      12/01/2026  20:54:03  PAGE 5
+
+
+  C:033EH         LINE#         80
+  -------         ENDPROC       CHECK_RECEIVE_BUFFER
+  -------         ENDMOD        SERIAL1
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  B:00A8H.7       PUBLIC        EA
+  C:01C1H         PUBLIC        main
+  -------         PROC          MAIN
+  -------         DO            
+  D:0012H         SYMBOL        odgovor
+  -------         ENDDO         
+  C:01C1H         LINE#         5
+  C:01C1H         LINE#         6
+  C:01CDH         LINE#         9
+  C:01D9H         LINE#         10
+  C:01DBH         LINE#         11
+  C:01E0H         LINE#         13
+  C:01E0H         LINE#         14
+  C:01E5H         LINE#         15
+  C:01EEH         LINE#         16
+  C:01EEH         LINE#         19
+  C:01FCH         LINE#         20
+  C:0207H         LINE#         21
+  C:0213H         LINE#         22
+  C:0213H         LINE#         23
+  C:0213H         LINE#         24
+  C:0215H         LINE#         25
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        ?C?CLDPTR
+  C:0153H         PUBLIC        ?C?CLDPTR
+  -------         ENDMOD        ?C?CLDPTR
+
+  -------         MODULE        ?C?UIDIV
+  C:016CH         PUBLIC        ?C?UIDIV
+  -------         ENDMOD        ?C?UIDIV
+
+Program Size: data=76.2 xdata=0 code=825
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

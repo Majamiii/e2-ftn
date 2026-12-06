@@ -1,0 +1,5 @@
+"protocol1.obj",
+"serial1.obj",
+"main.obj" 
+TO "v7" 
+RAMSIZE(256) 

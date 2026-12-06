@@ -12,6 +12,7 @@ void resetTIM1();
 void toggleTIM1(uint8_t on_off);
 
 extern volatile uint8_t tim0_1s;
-extern volatile uint8_t tim1_2s;								   
+extern volatile uint8_t tim1_2s;	
+extern volatile uint8_t tim1_10s;							   
 
 #endif

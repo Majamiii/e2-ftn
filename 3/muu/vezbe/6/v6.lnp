@@ -1,0 +1,6 @@
+"gpio.obj",
+"main.obj",
+"timers.obj",
+"utils.obj" 
+TO "v6" 
+RAMSIZE(256) 

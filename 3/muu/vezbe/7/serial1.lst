@@ -1,0 +1,110 @@
+C51 COMPILER V8.16   SERIAL1                                                               12/01/2026 20:54:03 PAGE 1   
+
+
+C51 COMPILER V8.16, COMPILATION OF MODULE SERIAL1
+OBJECT MODULE PLACED IN serial1.obj
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE src\serial1.c OPTIMIZE(0,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\serial1.l
+                    -st) OBJECT(serial1.obj)
+
+line level    source
+
+   1          #include <at89c51rc2.h>
+   2          #include "serial1.h"
+   3          
+   4          uint8_t* transmit_buffer;
+   5          volatile bit transmit_done = 1;
+   6          
+   7          char receive_buffer[MAX_BUFFER];
+   8          uint8_t read_index;
+   9          uint8_t write_index;
+  10          
+  11          void init_Serial(uint8_t mode, uint8_t brl, uint8_t smod1, uint8_t spd){
+  12   1              PCON &= ~((1 << 7) | (1 << 6));
+  13   1              PCON |= (smod1 << 7);
+  14   1      
+  15   1              SCON &= ~((1 << 7) | (1 << 6) | (1 << 4));
+  16   1              SCON |= ((mode << 6) | (1 << 4));
+  17   1      
+  18   1              BRL = brl;
+  19   1      
+  20   1              BDRCON &= ~( (1 << 4) | (1 << 3) | (1 << 2) | (1 << 1));
+  21   1              BDRCON |= ( (1 << 4) | (1 << 3) | (1 << 2) | (spd << 1));
+  22   1      
+  23   1              CKCON0 &= ~(1);
+  24   1      }
+  25          
+  26          void toggle_Serial_IT(bit on_off){
+  27   1              ES = on_off;
+  28   1      }
+  29          
+  30          void Serial_IT(void) interrupt 4{
+  31   1              if(TI){
+  32   2                      ++transmit_buffer;
+  33   2                      if(*transmit_buffer != '\0'){
+  34   3                              SBUF = *transmit_buffer;
+  35   3                      } else {
+  36   3                              transmit_done = 1;
+  37   3                      }
+  38   2      
+  39   2                      TI = 0;
+  40   2              }
+  41   1      
+  42   1              if(RI){
+  43   2                      receive_buffer[write_index] = SBUF;
+  44   2                      write_index = (write_index + 1) % MAX_BUFFER;
+  45   2      
+  46   2                      if(write_index == read_index){
+  47   3                              read_index = (read_index + 1) % MAX_BUFFER;
+  48   3                      }
+  49   2      
+  50   2                      RI = 0;
+  51   2              }
+  52   1      }
+  53          
+  54          uint8_t read_byte(){
+C51 COMPILER V8.16   SERIAL1                                                               12/01/2026 20:54:03 PAGE 2   
+
+  55   1              uint8_t byte;
+  56   1              ES = 0;
+  57   1      
+  58   1              byte = receive_buffer[read_index];
+  59   1              read_index = (read_index + 1) % MAX_BUFFER;
+  60   1      
+  61   1              ES = 1;
+  62   1      
+  63   1              return byte;
+  64   1      
+  65   1      }
+  66          
+  67          bit send_msg(uint8_t* msg){
+  68   1              if(!transmit_done){
+  69   2                      return 0;
+  70   2              }
+  71   1              transmit_buffer = msg;
+  72   1              SBUF = *msg;
+  73   1              transmit_done = 0;
+  74   1      
+  75   1              return 1;
+  76   1      }
+  77          
+  78          bit check_receive_buffer(){
+  79   1              return write_index != read_index;
+  80   1      }
+  81          
+  82          
+  83          
+  84          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    316    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     33    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =      2    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

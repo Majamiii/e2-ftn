@@ -1,0 +1,49 @@
+C51 COMPILER V8.16   MAIN                                                                  12/01/2026 20:54:03 PAGE 1   
+
+
+C51 COMPILER V8.16, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.obj
+COMPILER INVOKED BY: C:\Keil\C51\BIN\C51.EXE src\main.c OPTIMIZE(0,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\main.lst) OB
+                    -JECT(main.obj)
+
+line level    source
+
+   1          #include <at89c51rc2.h>
+   2          #include "serial1.h"
+   3          #include "protocol1.h"
+   4          
+   5          void main(void){
+   6   1              uint8_t* odgovor = 0;
+   7   1      
+   8   1              // Inicijalizacija
+   9   1              init_Serial(1,253,1,0); // smod=1, spd=0
+  10   1              EA = 1;
+  11   1              toggle_Serial_IT(1);
+  12   1      
+  13   1              while(1){
+  14   2                      if(receive_msg()){
+  15   3                              odgovor = parse();
+  16   3                      }
+  17   2                      // Provera tastera
+  18   2      
+  19   2                      if(odgovor != 0){
+  20   3                              if(send_msg(odgovor)){
+  21   4                                      odgovor = 0;
+  22   4                              }
+  23   3                      }
+  24   2              }
+  25   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     85    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      3    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
